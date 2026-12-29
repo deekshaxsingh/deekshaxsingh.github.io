@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#fdfdfd">
+  <meta name="theme-color" content="#ededea">
   <!-- link previews (LinkedIn, WhatsApp, Slack, X): image paths must be full URLs -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Deeksha — Portfolio">
@@ -38,7 +38,7 @@
       <a href="./#work">Work</a>
       <a href="about.html" class="is-active" aria-current="page">About</a>
       <a href="https://medium.com/@deekshaxsingh" target="_blank" rel="noopener">Blogs ↗</a>
-      <a href="./#playground">Playground</a>
+      <a href="ai-workflow.html">AI workflow</a>
     </nav>
     <div class="topbar__actions">
       <a class="topbar__btn topbar__btn--secondary" href="https://www.linkedin.com/in/deekshaxsingh" target="_blank" rel="noopener">Let’s connect ↗</a>
@@ -67,7 +67,7 @@
           <i class="crop-box__grid crop-box__grid--h1"></i><i class="crop-box__grid crop-box__grid--h2"></i>
           <i class="h h--tl"></i><i class="h h--tm"></i><i class="h h--tr"></i><i class="h h--ml"></i><i class="h h--mr"></i><i class="h h--bl"></i><i class="h h--bm"></i><i class="h h--br"></i>
           <div class="cursor cursor--deeksha about2__cursor">
-            <img class="cursor__arrow" src="assets/icons/cursor-pink.svg" alt="">
+            <img class="cursor__arrow" src="assets/icons/cursor-accent.svg" alt="">
             <span class="cursor__tag">Deeksha</span>
           </div>
         </div>
@@ -88,7 +88,7 @@
       <dl class="about2__meta">
         <div><dt>Location</dt><dd>Delhi, India</dd></div>
         <div><dt>Role</dt><dd>Founding Product Designer, Optima Learn</dd></div>
-        <div><dt>Experience</dt><dd>2+ Years in UX/UI Design</dd></div>
+        <div><dt>Experience</dt><dd>2.5+ Years in UX/UI Design</dd></div>
       </dl>
 
       <ul class="about2__pills" role="list">
@@ -144,7 +144,7 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer" id="contact">
-    <div class="container">
+    <div class="container site-footer__top">
       <p class="eyebrow"><b>[03]</b> Let’s talk</p>
       <h2 class="section-title site-footer__title">Got a messy problem?<br><span>I’d love to untangle it.</span></h2>
       <p class="section-sub site-footer__sub">Open to product design roles and freelance projects. I reply within a day.</p>
@@ -152,17 +152,14 @@
         <a class="btn btn--ink site-footer__hello" href="mailto:deekshaxsingh@gmail.com" data-copy-email="deekshaxsingh@gmail.com" data-cursor="Copy email">Say hello ↗</a>
         <a class="btn btn--secondary" href="https://www.linkedin.com/in/deekshaxsingh" target="_blank" rel="noopener">LinkedIn <img src="assets/icons/arrow-up-right.svg" alt=""></a>
         <a class="btn btn--secondary" href="assets/Deeksha%20Singh_UX%20Designer%20CV.pdf" download="Deeksha Singh_UX Designer CV.pdf">Resume ↓</a>
-        <div class="cursor cursor--deeksha site-footer__cursor" aria-hidden="true">
-          <img class="cursor__arrow" src="assets/icons/cursor-pink.svg" alt="">
-          <span class="cursor__tag">Deeksha</span>
-        </div>
       </div>
-      <div class="site-footer__bar">
+    </div>
+    <canvas class="site-footer__scene" data-scene data-cursor="Fly a kite" aria-hidden="true"></canvas>
+    <div class="site-footer__bar"><div class="container">
         <span>© 2026 Deeksha · designed in Figma, built in code</span>
         <span class="site-footer__clock">Delhi · <time data-clock>--:--</time> IST</span>
         <a href="#about">Back to top ↑</a>
-      </div>
-    </div>
+      </div></div>
   </footer>
 
   <!-- the visitor's own cursor -->
@@ -172,5 +169,6 @@
   </div>
 
   <script src="js/main.js" defer></script>
+  <script src="js/footer-scene.js" defer></script>
 </body>
 </html>

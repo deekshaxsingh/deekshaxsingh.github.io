@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Optima Learn app design system: visuals</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1440px 900px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fdfdfd; }
+  body { font-family: 'Geist', sans-serif; color: #0c0c0e; -webkit-font-smoothing: antialiased; }
+  .page { width: 1440px; height: 900px; position: relative; overflow: hidden; background: #fdfdfd radial-gradient(circle at 1px 1px, rgba(12,12,14,.13) 1px, transparent 1.2px) 0 0 / 24px 24px; padding: 56px 72px 0; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 28px; display: flex; justify-content: space-between; font: 400 11px 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(12,12,14,.6); }
+  .label { font: 500 12px 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(12,12,14,.62); }
+  .pill { display: inline-block; padding: 7px 12px; border-radius: 999px; background: #f0eeff; color: #5d54b8; font: 500 12px/12px 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.035em; }
+  .hl { color: #7167d9; }
+  h2 { font-weight: 500; font-size: 56px; line-height: 1.05; letter-spacing: -0.035em; }
+  .statement { font-weight: 500; font-size: 40px; line-height: 1.18; letter-spacing: -0.03em; }
+  p { font-size: 16px; line-height: 1.5; color: rgba(12,12,14,.74); }
+  p.statement { font-size: 40px; line-height: 1.18; color: #0c0c0e; }
+  p.statement.q { color: #0c0c0e; }
+  p + p { margin-top: 12px; }
+  .rule { height: 1px; background: rgba(12,12,14,.1); }
+  /* heading left, two short columns right */
+  .head { display: grid; grid-template-columns: 1fr 270px 270px; column-gap: 28px; align-items: start; }
+  .head h2 { grid-column: 1 / -1; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(12,12,14,.1); }
+  .head p { margin: 0; }
+  .head p:nth-of-type(1) { grid-column: 2; }
+  .head p:nth-of-type(2) { grid-column: 3; }
+  .cols { display: contents; }
+  .panel { border-radius: 20px; overflow: hidden; }
+  .card { background: #fff; border: 1px solid rgba(12,12,14,.08); box-shadow: 0 1px 2px rgba(12,12,14,.03), 0 8px 24px rgba(12,12,14,.05); }
+  img { display: block; }
+  .mono { font-family: 'Geist Mono', monospace; }
+
+  /* ---- Web version: Oasis-style scroll effects (screen only; the PDF stays static) ---- */
+  .bg-holder { display: none; }
+  @media screen {
+    html, body { background: #ECEAF6; }
+    body { overflow-x: hidden; }
+    .page { margin: 0 auto; background: transparent !important; isolation: isolate; overflow: visible; }
+    .page > .clip { overflow: hidden; }
+    .bg-holder { display: block; position: absolute; top: 0; bottom: 0; left: 50%; width: 400vw; transform: translateX(-50%); background: #fdfdfd radial-gradient(circle at 1px 1px, rgba(12,12,14,.13) 1px, transparent 1.2px) 0 0 / 24px 24px; opacity: 0; transition: opacity .8s ease; z-index: -1; pointer-events: none; }
+    .page.notes .bg-holder { background: #f7f7f9; }
+    .page.in-view .bg-holder { opacity: 1; }
+    [data-speed] { will-change: transform; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  }
+  @media print { [data-speed] { transform: none !important; } body { zoom: 1 !important; }  }
+</style>
+<link rel="stylesheet" href="app-ds.css">
+<style>
+  .cov { position:absolute; left:72px; right:72px; bottom:0; height:500px; border-radius:24px 24px 0 0; overflow:hidden; background:#e4e0fa; }
+  .cov .fl { position:absolute; } .cov .pc { background:#fff; border-radius:16px; padding:18px; box-shadow:0 14px 34px rgba(60,50,140,.14); } .cov .pc.dark { background:#0E1A27; }
+  .sw1 { flex:1 1 0; min-width:0; padding:16px; display:flex; flex-direction:column; justify-content:space-between; font:500 11.5px/1.5 'Geist Mono',monospace; letter-spacing:.03em; transition:flex-grow .7s cubic-bezier(.3,0,.1,1); white-space:nowrap; overflow:hidden; }
+  .tok { display:grid; grid-template-columns:196px 1fr 1fr; align-items:center; height:43px; border-top:1px solid rgba(12,12,14,.08); font-size:14px; } .tok b { font-weight:500; } .tok .mono { font-size:12px; display:flex; align-items:center; gap:9px; transition:opacity .4s; color:#0c0c0e; } .tok i { width:22px; height:22px; border-radius:6px; box-shadow:inset 0 0 0 1px rgba(12,12,14,.16); flex:none; }
+  .modebox .tok .mono:nth-child(3) { opacity:.5; } .modebox.is-dark .tok .mono:nth-child(3) { opacity:1; } .modebox.is-dark .tok .mono:nth-child(2) { opacity:.5; } .static .modebox .mono { opacity:1 !important; }
+  .stage2 { background:#f0eeff; transition:background .6s; } .is-dark .stage2 { background:#171b2e; } .modesw { width:176px; height:46px; border-radius:99px; background:#fff; position:relative; display:flex; font:500 14px/46px Geist; text-align:center; box-shadow:0 1px 2px rgba(12,12,14,.06), inset 0 0 0 1px rgba(12,12,14,.08); } .modesw span { flex:1; z-index:1; transition:color .3s; } .modesw u { position:absolute; left:4px; top:4px; width:84px; height:38px; border-radius:99px; background:#7167d9; transition:transform .45s cubic-bezier(.2,0,0,1); } .modesw span:nth-of-type(1) { color:#fff; } .modesw.on u { transform:translateX(84px); } .modesw.on span:nth-of-type(1) { color:#0c0c0e; } .modesw.on span:nth-of-type(2) { color:#fff; }
+  .ctg { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; } .ct { height:252px; border-radius:18px; overflow:hidden; position:relative; border:1px solid rgba(12,12,14,.08); } .ct > div { position:absolute; inset:0; padding:18px; display:flex; flex-direction:column; justify-content:space-between; transition:clip-path .6s cubic-bezier(.3,0,.1,1); } .ct > div + div { clip-path:inset(0 0 0 100%); } .ct.dk > div + div { clip-path:inset(0); } .static .ct > div + div { clip-path:inset(0 0 0 50%); } .ct .g { font:600 56px/1 Poppins; } .ct .x { display:flex; justify-content:space-between; align-items:end; font:500 12px/1.45 'Geist Mono',monospace; } .ct .x b { font:500 26px/1 Geist; letter-spacing:-.02em; }
+  .static .ct > div { justify-content:space-between; } .static .ct > div + div { padding-left:calc(50% + 14px); } .static .ct .g { font-size:44px; } .static .ct > div:first-child { padding-right:calc(50% + 8px); } .static .ct .x { flex-direction:column; align-items:flex-start; gap:8px; }
+  .ts { opacity:.5; transition:opacity .3s; } .ts.on, .static .ts { opacity:1; } .wt { color:rgba(12,12,14,.62); transition:color .2s; } .wt.on { color:#5d54b8; font-weight:500; }
+  .rrow, .srow { display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 14px; border-radius:10px; font-size:15px; transition:background .25s,color .25s; } .rrow.on, .srow.on { background:#f0eeff; color:#5d54b8; } .rrow .mono,.srow .mono { font-size:13px; }
+  .rshape { position:absolute; left:-20px; bottom:-20px; width:400px; height:420px; background:#7167d9; border-top-right-radius:128px; transition:border-radius .7s cubic-bezier(.3,0,.1,1); }
+  .spec { position:absolute; inset:0; display:grid; place-items:center; opacity:0; transform:scale(.96); transition:opacity .35s, transform .35s; } .spec.on { opacity:1; transform:none; }
+  .guides { position:absolute; inset:0; --gw:260px; --gh:150px; pointer-events:none; } .guides i { position:absolute; background:#c9c3f3; transition:transform .55s cubic-bezier(.3,0,.1,1); } .guides i:nth-child(-n+2) { top:0; bottom:0; left:50%; width:1px; } .guides i:nth-child(n+3) { left:0; right:0; top:50%; height:1px; } .guides i:nth-child(1) { transform:translateX(calc(var(--gw)/-2)); } .guides i:nth-child(2) { transform:translateX(calc(var(--gw)/2)); } .guides i:nth-child(3) { transform:translateY(calc(var(--gh)/-2)); } .guides i:nth-child(4) { transform:translateY(calc(var(--gh)/2)); }
+  .ov { position:absolute; inset:0; opacity:0; transition:opacity .4s; z-index:12; } .ov.on { opacity:1; } .ov i { position:absolute; background:rgba(113,103,217,.30); outline:1px solid rgba(113,103,217,.7); } .ov em { position:absolute; font:600 11px/18px 'Geist Mono',monospace; background:#5d54b8; color:#fff; padding:0 5px; border-radius:4px; }
+  .stt { font:500 12px 'Geist Mono',monospace; padding:7px 10px; border-radius:99px; transition:all .2s; color:inherit; opacity:.75; } .stt.on { background:#7167d9; color:#fff; opacity:1; }
+  .set h3 { font:500 17px Geist; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid rgba(12,12,14,.12); } .set span { display:block; font-size:14.5px; line-height:1.95; color:rgba(12,12,14,.74); }
+</style>
+</head>
+<body>
+
+
+<!-- · COVER -->
+<section class="page">
+  <div class="bg-holder"></div>
+  <div style="display:flex;justify-content:space-between" class="label"><span>Design by Deeksha</span><span>Case study · Mobile app</span></div>
+  <div style="display:grid;grid-template-columns:330px 1fr;margin-top:52px">
+    <div>
+      <span class="pill">Product design</span>
+      <div style="margin-top:34px" class="label">Company</div>
+      <div style="font:500 18px/1.35 Geist;margin-top:8px">Optima Learn</div>
+      <div style="margin-top:14px" class="label">Role</div>
+      <div style="font:500 18px/1.35 Geist;margin-top:8px">Sole product designer</div>
+      <div style="margin-top:14px" class="label">Timeline</div>
+      <div style="font:500 18px/1.35 Geist;margin-top:8px">21 days</div>
+    </div>
+    <h1>The Optima Learn App Got <span class="hl">Its Own Design System</span> Before Its First Screen, So It Didn't Inherit the Platform's Mess</h1>
+  </div>
+  <div class="cov" data-demo="cover">
+    <div data-speed="40" style="position:absolute;left:458px;top:44px" data-duo="home" class="covph"></div>
+    <div class="fl t" data-speed="80" style="left:70px;top:80px"><span class="btn lg">Start practice</span></div>
+    <div class="fl t pc" data-speed="55" style="left:44px;top:194px"><div class="seg"><u></u><span class="on">Day</span><span>Week</span><span>Month</span></div></div>
+    <div class="fl t" data-speed="75" style="left:92px;top:340px"><div class="toast o"><svg data-ic="ok"></svg><b>You’re all set</b><span>Your subscription is active.</span></div></div>
+    <div class="fl t dark pc" data-speed="58" style="right:52px;top:62px"><div class="otp"><b>4</b><b>9</b><b class="on">2</b><b></b></div></div>
+    <div class="fl t pc" data-speed="62" style="right:228px;top:200px;display:flex;gap:14px;align-items:center"><span class="sw on"></span><span class="cb on"></span><span class="rd on"></span></div>
+    <div class="fl pc" data-speed="62" style="right:52px;top:200px;display:flex;gap:6px"><i style="width:30px;height:34px;border-radius:8px;background:#006FFF"></i><i style="width:30px;height:34px;border-radius:8px;background:#5CA2FF"></i><i style="width:30px;height:34px;border-radius:8px;background:#142838"></i></div>
+    <div class="fl t" data-speed="66" style="right:52px;top:312px"><div class="pc"><div class="fld"><div class="l">Email</div><div class="b">ashwin@optima.com</div></div></div></div>
+  </div>
+</section>
+
+
+<!-- · CHALLENGES -->
+<section class="page">
+  <div class="bg-holder"></div>
+  <div style="display:grid;grid-template-columns:1fr 270px 270px;column-gap:28px;align-items:start;margin-top:150px">
+    <h2>Challenges:<br>What the Platform Taught Us</h2>
+    <div>
+      <p>When I joined Optima Learn, an AI-powered CAT prep platform, the only thing called a design system in Figma was a typography sheet. Spacing, radius and borders were never defined.</p>
+      <p>Colours were typed in as raw hex codes instead of picked from a palette, so the same blue quietly changed from screen to screen.</p>
+    </div>
+    <div>
+      <p>There was no component library. Even the button, the most used element in the product, existed in several designs.</p>
+      <p>New features shipped every few weeks on top of this, and the web platform was already heading for a redesign.</p>
+    </div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;bottom:96px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:28px">
+    <div><div class="rule"></div><div class="label" style="margin:14px 0 40px;color:#7167d9">01</div><div style="font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.02em">Only a typography sheet</div></div>
+    <div><div class="rule"></div><div class="label" style="margin:14px 0 40px;color:#7167d9">02</div><div style="font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.02em">No spacing, radius or border rules</div></div>
+    <div><div class="rule"></div><div class="label" style="margin:14px 0 40px;color:#7167d9">03</div><div style="font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.02em">Raw hex codes, not a palette</div></div>
+    <div><div class="rule"></div><div class="label" style="margin:14px 0 40px;color:#7167d9">04</div><div style="font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.02em">Many versions of one button</div></div>
+  </div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>02</span></div>
+</section>
+
+
+<!-- · THE DILEMMA -->
+<section class="page">
+  <div class="bg-holder"></div>
+  <div style="width:1080px;margin-top:70px">
+    <p class="statement">About <span class="hl">half of our students</span> studied on their phones, so the next big launch was a mobile app, and we had 21 days to make it.</p>
+    <p class="statement" style="margin-top:44px">This felt like a chicken-and-egg problem:</p>
+    <p class="statement q" style="margin-top:12px">Do we start designing app screens now and fix the system later? Or give the app its own design system first, knowing the first screens would take longer?</p>
+  </div>
+  <div style="position:absolute;right:72px;bottom:96px;display:grid;grid-template-columns:270px 270px;column-gap:28px;align-items:start">
+    <p>Starting the app the way the platform was built would have meant two products needing a redesign, and a launch built on parts nobody could reuse.</p>
+    <p style="margin:0">So I decided the app would get its own design system first: foundations, components and both themes, before a single feature screen.</p>
+  </div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>03</span></div>
+</section>
+
+
+<!-- · PROCESS -->
+<section class="page">
+  <div class="bg-holder"></div>
+  <div class="head">
+    <h2>Process</h2>
+    <p>I didn't start from a generic UI kit. I started from what was breaking on the platform: an audit of its screens showed which parts repeated most and which values had drifted.</p>
+    <p>From there the order was fixed: foundations first, then components built on them, and only then app screens made from those parts.</p>
+  </div>
+  <div class="panel" style="margin-top:36px;height:470px;background:#f7f7f9;border:1px solid rgba(12,12,14,.08);position:relative;padding:44px 40px">
+    <style>
+      .stage { position:absolute; width:290px; border-radius:14px; padding:18px; background:#fff; border:1px solid rgba(12,12,14,.08); box-shadow:0 8px 24px rgba(12,12,14,.05); }
+      .stage.dark { background:#171b2e; color:#fff; border-color:#171b2e; }
+      .stage .label { font-size:11px; margin-bottom:14px; color:inherit; opacity:.75; }
+      .chip { font-size:13px; padding:8px 10px; border-radius:8px; background:#f0eeff; color:#3d3780; margin-top:8px; }
+      .stage.dark .chip { background:rgba(255,255,255,.08); color:#fff; }
+      .line { position:absolute; background:#b9b3ee; }
+    </style>
+    <div class="stage" style="left:40px;top:44px"><div class="label">01 · Audit</div><div class="chip">Review every platform screen</div><div class="chip" style="margin-left:22px">List hex codes and one-off parts</div><div class="chip" style="margin-left:44px">Pick the high-use components</div></div>
+    <div class="stage dark" style="left:400px;top:150px"><div class="label">02 · Foundations</div><div class="chip">Colour, light and dark</div><div class="chip" style="margin-left:22px">Poppins type scale</div><div class="chip" style="margin-left:44px">Spacing, radius, padding, borders</div></div>
+    <div class="stage" style="left:760px;top:44px"><div class="label">03 · Components</div><div class="chip">Buttons in every state</div><div class="chip" style="margin-left:22px">Inputs, feedback, navigation</div><div class="chip" style="margin-left:44px">Light and dark variants</div></div>
+    <div class="stage dark" style="left:1000px;top:270px;width:256px"><div class="label">04 · App screens</div><div class="chip">Home, tasks, progress, mentors</div><div class="chip" style="margin-left:22px">Store previews</div><div class="chip" style="margin-left:44px">iPhone, Android, iPad</div></div>
+    <div class="line" style="left:330px;top:110px;width:70px;height:1px"></div><div class="line" style="left:399px;top:110px;width:1px;height:70px"></div>
+    <div class="line" style="left:690px;top:215px;width:70px;height:1px"></div><div class="line" style="left:759px;top:110px;width:1px;height:106px"></div>
+    <div class="line" style="left:1050px;top:110px;width:80px;height:1px"></div><div class="line" style="left:1129px;top:110px;width:1px;height:160px"></div>
+  </div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>04</span></div>
+</section>
+
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>Colors</h2><p>On the platform, colours were picked by hex code, so blues and greys drifted from one screen to the next.</p><p>For the app I built a named palette of 140 colours, light and dark. Screens never use it directly: they use the roles built on top of it.</p></div>
+<div style="height:20px"></div><div class="panel" data-demo="swatch" style="display:flex;height:310px;margin-top:16px;border:1px solid rgba(12,12,14,.08);position:relative"><div class="sw1" style="background:#006FFF;color:#fff"><span>Primary / Default</span><span>#006FFF</span></div><div class="sw1" style="background:#0055C5;color:#fff"><span>Primary / Dark</span><span>#0055C5</span></div><div class="sw1" style="background:#F0F6FF;color:#142838"><span>Primary / Accent</span><span>#F0F6FF</span></div><div class="sw1" style="background:#142838;color:#fff"><span>Text / Primary</span><span>#142838</span></div><div class="sw1" style="background:#0E1A27;color:#fff"><span>Dark / Solid 100</span><span>#0E1A27</span></div><div class="sw1" style="background:#000B17;color:#fff"><span>Dark / Solid 300</span><span>#000B17</span></div></div><div class="panel" data-demo="swatch" style="display:flex;height:180px;margin-top:16px;border:1px solid rgba(12,12,14,.08);position:relative"><div class="sw1" style="background:#067647;color:#fff"><span>Green</span><span>#067647</span></div><div class="sw1" style="background:#B42318;color:#fff"><span>Red</span><span>#B42318</span></div><div class="sw1" style="background:#B54708;color:#fff"><span>Orange</span><span>#B54708</span></div><div class="sw1" style="background:#FFE88F;color:#142838"><span>Yellow</span><span>#FFE88F</span></div><div class="sw1" style="background:#DBC1F5;color:#142838"><span>Purple</span><span>#DBC1F5</span></div><div class="sw1" style="background:#FFDBF8;color:#142838"><span>Pink</span><span>#FFDBF8</span></div><div class="sw1" style="background:#EAECF0;color:#142838"><span>Gray</span><span>#EAECF0</span></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>05</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>One Token, Two Modes</h2><p>Each colour role is a semantic variable: Surface/Default, Text/Primary, Border/Focus. It holds a light value and a dark value.</p><p>There are 77 of them. Switch the mode and every screen repaints itself, so dark mode never means drawing a screen twice.</p></div>
+  <div class="modebox" data-demo="mode" style="position:relative;margin-top:30px;display:grid;grid-template-columns:1fr 560px;gap:18px;height:530px">
+    <div class="panel card" style="padding:18px 26px;position:relative"><div class="tok label" style="border:0;font-size:11px;height:40px"><span>Semantic variable</span><span>Light</span><span>Dark</span></div><div class="tok"><b>Background/Default</b><span class="mono"><i style="background:#FFFFFF"></i>#FFFFFF</span><span class="mono"><i style="background:#000B17"></i>#000B17</span></div><div class="tok"><b>Surface/Default</b><span class="mono"><i style="background:#FFFFFF"></i>#FFFFFF</span><span class="mono"><i style="background:#0E1A27"></i>#0E1A27</span></div><div class="tok"><b>Surface/Raised</b><span class="mono"><i style="background:#FFFFFF"></i>#FFFFFF</span><span class="mono"><i style="background:#1E3446"></i>#1E3446</span></div><div class="tok"><b>Text/Primary</b><span class="mono"><i style="background:#142838"></i>#142838</span><span class="mono"><i style="background:#F4F7FA"></i>#F4F7FA</span></div><div class="tok"><b>Text/Secondary</b><span class="mono"><i style="background:#4F4F4F"></i>#4F4F4F</span><span class="mono"><i style="background:#AEB9C6"></i>#AEB9C6</span></div><div class="tok"><b>Text/Brand</b><span class="mono"><i style="background:#006FFF"></i>#006FFF</span><span class="mono"><i style="background:#5CA2FF"></i>#5CA2FF</span></div><div class="tok"><b>Border/Default</b><span class="mono"><i style="background:#EAECF0"></i>#EAECF0</span><span class="mono"><i style="background:#26384A"></i>#26384A</span></div><div class="tok"><b>Border/Focus</b><span class="mono"><i style="background:#006FFF"></i>#006FFF</span><span class="mono"><i style="background:#5CA2FF"></i>#5CA2FF</span></div><div class="tok"><b>Feedback/Success Strong</b><span class="mono"><i style="background:#067647"></i>#067647</span><span class="mono"><i style="background:#57CB95"></i>#57CB95</span></div><div class="tok"><b>Accent/Blue/Subtle</b><span class="mono"><i style="background:#E5F0FF"></i>#E5F0FF</span><span class="mono"><i style="background:#10314F"></i>#10314F</span></div></div>
+    <div class="panel stage2" style="position:relative"><div class="modesw" style="position:absolute;left:32px;top:32px"><u></u><span>Light</span><span>Dark</span></div><div data-duo="home" class="modeph" style="position:absolute;left:300px;top:40px;zoom:.78"></div></div>
+  </div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>06</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>Readable in Both Modes</h2><p>Students read on their phones at night, on the bus, in bright sun. Every text pairing here clears the 4.5 to 1 contrast that WCAG AA asks for.</p><p>The numbers are contrast ratios, checked in light and in dark. A colour that works on white rarely works on navy, so most text roles change value with the mode.</p></div>
+  <div class="ctg" data-demo="contrast" style="margin-top:32px;position:relative"><div class="ct"><div style="background:#FFFFFF;color:#142838"><div class="g">Aa</div><div class="x"><span>Text/Primary<br>on Surface/Default<br>Light</span><b>15.1</b></div></div><div style="background:#0E1A27;color:#F4F7FA"><div class="g">Aa</div><div class="x"><span>Text/Primary<br>on Surface/Default<br>Dark</span><b>16.3</b></div></div></div><div class="ct"><div style="background:#FFFFFF;color:#4F4F4F"><div class="g">Aa</div><div class="x"><span>Text/Secondary<br>on Surface/Default<br>Light</span><b>8.1</b></div></div><div style="background:#0E1A27;color:#AEB9C6"><div class="g">Aa</div><div class="x"><span>Text/Secondary<br>on Surface/Default<br>Dark</span><b>8.8</b></div></div></div><div class="ct"><div style="background:#FFFFFF;color:#6C7278"><div class="g">Aa</div><div class="x"><span>Placeholder Strong<br>on Surface/Default<br>Light</span><b>4.8</b></div></div><div style="background:#0E1A27;color:#9AA7B5"><div class="g">Aa</div><div class="x"><span>Placeholder Strong<br>on Surface/Default<br>Dark</span><b>7.1</b></div></div></div><div class="ct"><div style="background:#0055C5;color:#FFFFFF"><div class="g">Aa</div><div class="x"><span>Text/On Brand<br>on Brand/Solid<br>Light</span><b>6.7</b></div></div><div style="background:#0055C5;color:#FFFFFF"><div class="g">Aa</div><div class="x"><span>Text/On Brand<br>on Brand/Solid<br>Dark</span><b>6.7</b></div></div></div><div class="ct"><div style="background:#ECFDF3;color:#067647"><div class="g">Aa</div><div class="x"><span>Success Strong<br>on Success Accent<br>Light</span><b>5.3</b></div></div><div style="background:#0E2A1E;color:#57CB95"><div class="g">Aa</div><div class="x"><span>Success Strong<br>on Success Accent<br>Dark</span><b>7.5</b></div></div></div><div class="ct"><div style="background:#E5F0FF;color:#004BAD"><div class="g">Aa</div><div class="x"><span>Blue/Deep<br>on Blue/Subtle<br>Light</span><b>6.9</b></div></div><div style="background:#10314F;color:#8ABCFF"><div class="g">Aa</div><div class="x"><span>Blue/Deep<br>on Blue/Subtle<br>Dark</span><b>6.8</b></div></div></div><div class="ct"><div style="background:#FFFFFF;color:#4334C4"><div class="g">Aa</div><div class="x"><span>Text/Opto<br>on Surface/Default<br>Light</span><b>8.3</b></div></div><div style="background:#0E1A27;color:#9B8CFF"><div class="g">Aa</div><div class="x"><span>Text/Opto<br>on Surface/Default<br>Dark</span><b>6.3</b></div></div></div><div class="ct"><div style="background:#B42318;color:#FFFFFF"><div class="g">Aa</div><div class="x"><span>Text/On Brand<br>on Error Solid<br>Light</span><b>6.5</b></div></div><div style="background:#B42318;color:#FFFFFF"><div class="g">Aa</div><div class="x"><span>Text/On Brand<br>on Error Solid<br>Dark</span><b>6.5</b></div></div></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>07</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head">
+    <h2>Typography</h2>
+    <p>The typography sheet was the one thing that already existed, and it worked. The app kept Poppins and the same scale, so the brand reads the same on the web and on a phone.</p>
+    <p>Every size comes in four weights, from 72px display sizes for store art down to 12, 10 and 8px for labels and tags on small screens.</p>
+  </div>
+  <div data-demo="type" style="position:relative;margin-top:60px;display:grid;grid-template-columns:1fr 1fr;column-gap:72px;align-items:end">
+    <div>
+      <div class="aa" style="font:500 240px/0.9 'Poppins',sans-serif;letter-spacing:-.02em">Aa</div>
+      <div style="display:flex;gap:56px;margin-top:28px">
+        <div><div class="label" style="font-size:11px;opacity:.8">Family</div><div style="font-size:18px;margin-top:4px">Poppins</div></div>
+        <div><div class="label" style="font-size:11px;opacity:.8">Weights</div><div style="font-size:18px;margin-top:4px"><span class="wt">Regular</span>, <span class="wt on">Medium</span>, <span class="wt">Semibold</span>, <span class="wt">Bold</span></div></div>
+      </div>
+    </div>
+    <div style="font-family:'Poppins',sans-serif">
+      <div class="ts" style="display:grid;grid-template-columns:120px 90px 1fr;align-items:baseline;padding:11px 0;border-top:1px solid rgba(12,12,14,.1)"><span class="label" style="font-size:11px">Display md</span><span class="mono" style="font-size:11px;opacity:.8">36 / 44</span><span style="font-size:36px;font-weight:600;line-height:1">Today's tasks</span></div><div class="ts" style="display:grid;grid-template-columns:120px 90px 1fr;align-items:baseline;padding:11px 0;border-top:1px solid rgba(12,12,14,.1)"><span class="label" style="font-size:11px">Display xs</span><span class="mono" style="font-size:11px;opacity:.8">24 / 32</span><span style="font-size:24px;font-weight:600">Your progress</span></div><div class="ts" style="display:grid;grid-template-columns:120px 90px 1fr;align-items:baseline;padding:11px 0;border-top:1px solid rgba(12,12,14,.1)"><span class="label" style="font-size:11px">Text lg</span><span class="mono" style="font-size:11px;opacity:.8">18 / 28</span><span style="font-size:18px;font-weight:500">Practice by subject</span></div><div class="ts" style="display:grid;grid-template-columns:120px 90px 1fr;align-items:baseline;padding:11px 0;border-top:1px solid rgba(12,12,14,.1)"><span class="label" style="font-size:11px">Text md</span><span class="mono" style="font-size:11px;opacity:.8">16 / 24</span><span style="font-size:16px">Quants · Time and work drill</span></div><div class="ts" style="display:grid;grid-template-columns:120px 90px 1fr;align-items:baseline;padding:11px 0;border-top:1px solid rgba(12,12,14,.1)"><span class="label" style="font-size:11px">Text sm</span><span class="mono" style="font-size:11px;opacity:.8">14 / 20</span><span style="font-size:14px">Book a 20-min call with a mentor</span></div><div class="ts" style="display:grid;grid-template-columns:120px 90px 1fr;align-items:baseline;padding:11px 0;border-top:1px solid rgba(12,12,14,.1)"><span class="label" style="font-size:11px">Text xs</span><span class="mono" style="font-size:11px;opacity:.8">12 / 18</span><span style="font-size:12px">163 days to CAT · 48% of syllabus</span></div><div class="ts" style="display:grid;grid-template-columns:120px 90px 1fr;align-items:baseline;padding:11px 0;border-top:1px solid rgba(12,12,14,.1)"><span class="label" style="font-size:11px">Text vs</span><span class="mono" style="font-size:11px;opacity:.8">8 / auto</span><span style="font-size:8px;font-weight:600;letter-spacing:.04em">PRACTICE · THEORY · SOLVE</span></div></div></div>
+
+  <div class="foot"><span>Optima Learn app · design system</span><span>08</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>Corner Radius</h2><p>Radius was never defined on the platform, so corners on the same screen ranged from sharp to fully round.</p><p>The app has seven radius tokens. Small parts get small corners, cards get larger ones, and switches go fully round.</p></div>
+  <div data-demo="radius" style="position:relative;margin-top:30px;display:grid;grid-template-columns:250px 1fr 1.25fr;gap:18px;height:530px">
+    <div class="panel card" style="padding:18px 14px"><div class="label" style="font-size:11px;padding:4px 14px 12px">Radius tokens</div><div class="rrow"><span>radius-1</span><span class="mono">1px</span></div><div class="rrow"><span>radius-4</span><span class="mono">4px</span></div><div class="rrow"><span>radius-6</span><span class="mono">6px</span></div><div class="rrow"><span>radius-8</span><span class="mono">8px</span></div><div class="rrow"><span>radius-10</span><span class="mono">10px</span></div><div class="rrow on"><span>radius-16</span><span class="mono">16px</span></div><div class="rrow"><span>radius-full</span><span class="mono">999px</span></div></div>
+    <div class="panel" style="background:#f0eeff;position:relative"><div class="rshape"></div><div style="position:absolute;right:22px;top:20px;text-align:right"><div class="rval" style="font:500 44px/1 Geist;letter-spacing:-.03em">16px</div><div class="label" style="font-size:11px;margin-top:8px">Corner at 8× zoom</div></div></div>
+    <div class="panel card t" style="position:relative"><div class="guides" style="--gw:330px;--gh:168px"><i></i><i></i><i></i><i></i></div><div class="spec" data-r="4" data-n="Checkbox"><span class="cb on" style="width:64px;height:64px;border-radius:16px;box-shadow:0 6px 0 #0055C5"></span></div><div class="spec" data-r="6" data-n="Tag"><span class="tag" style="background:#ECFDF3;color:#067647;font-size:30px;line-height:44px;padding:10px 24px;border-radius:15px">PRACTICE</span></div><div class="spec" data-r="8" data-n="Nav icon"><span style="width:96px;height:96px;border-radius:26px;background:#E5F0FF;color:#006FFF;display:block"><svg viewBox="0 0 30 30" data-nav-home></svg></span></div><div class="spec" data-r="10" data-n="Button"><span class="btn" style="--f:#fff;--c:#006FFF;--s:#142838;--b:#142838;height:72px;font-size:24px;padding:0 32px;border-radius:20px;border-width:2.5px;box-shadow:0 7px 0 #142838">Book free demo call</span></div><div class="spec on" data-r="16" data-n="Card"><div style="width:330px;border:1px solid #EAECF0;background:#fff;border-radius:26px;box-shadow:0 4px 0 #EAECF0;padding:24px"><b style="font:600 20px Poppins">Quant</b><div style="font:400 15px/26px Poppins;color:#6C7278">32 chapters</div><div style="height:10px;border-radius:9px;background:#F1F5F9;margin:16px 0 10px"><div style="width:65%;height:100%;border-radius:9px;background:#A362CF"></div></div><div style="font:500 14px Poppins;color:#4F4F4F">Syllabus 65%</div></div></div><div class="spec" data-r="999" data-n="Switch"><span class="sw on" style="zoom:1.9"></span></div><div class="label rname" style="position:absolute;left:22px;bottom:18px;font-size:11px;color:#5d54b8;background:#fff;padding:3px 0;z-index:2">Card · radius 16</div></div>
+  </div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>09</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>Spacing, Padding and Borders</h2><p>On the platform, gaps were set by eye on each screen, which is why lists and cards never quite lined up.</p><p>Thirteen steps, from 2 to 64px, now set every gap. Padding uses the same values, and borders come in fixed widths.</p></div>
+  <div data-demo="space" style="position:relative;margin-top:30px;display:grid;grid-template-columns:1.25fr 1fr .78fr;gap:18px;height:530px">
+    <div class="panel" style="background:#f0eeff;position:relative"><div style="position:absolute;left:50%;margin-left:-190px;top:-190px" data-phone="home" class="spph"></div>
+      <div style="position:absolute;left:50%;margin-left:-180px;top:-180px;width:360px;height:777px"><div class="ov on" data-v="16" data-n="Screen margin"><i style="left:0px;top:192px;width:16px;height:480px"></i><i style="left:344px;top:192px;width:16px;height:480px"></i><em style="left:20px;top:349px">16</em></div><div class="ov " data-v="24" data-n="Gap between sections"><i style="left:16px;top:346px;width:320px;height:24px"></i><em style="left:170px;top:349px">24</em></div><div class="ov " data-v="8" data-n="Gap from title to card"><i style="left:16px;top:210px;width:320px;height:8px"></i><i style="left:16px;top:388px;width:320px;height:8px"></i><i style="left:16px;top:541px;width:328px;height:8px"></i><em style="left:170px;top:205px">8</em></div><div class="ov " data-v="12" data-n="Padding inside a row"><i style="left:16px;top:218px;width:12px;height:128px"></i><i style="left:324px;top:218px;width:12px;height:128px"></i><em style="left:32px;top:252px">12</em></div></div>
+      <div style="position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(rgba(240,238,255,0),#f0eeff 55%);z-index:13"></div><div style="position:absolute;left:22px;bottom:18px;z-index:14;background:#5d54b8;color:#fff" class="pill sname">Screen margin</div></div>
+    <div class="panel card" style="padding:18px 14px"><div class="label" style="font-size:11px;padding:4px 14px 8px">Spacing and padding</div><div class="srow" data-v="2" style="height:35px"><span style="width:92px">spacing-2</span><span style="flex:1"><i style="display:block;width:5px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">2</span></div><div class="srow" data-v="4" style="height:35px"><span style="width:92px">spacing-4</span><span style="flex:1"><i style="display:block;width:10px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">4</span></div><div class="srow" data-v="8" style="height:35px"><span style="width:92px">spacing-8</span><span style="flex:1"><i style="display:block;width:19px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">8</span></div><div class="srow" data-v="10" style="height:35px"><span style="width:92px">spacing-10</span><span style="flex:1"><i style="display:block;width:24px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">10</span></div><div class="srow" data-v="12" style="height:35px"><span style="width:92px">spacing-12</span><span style="flex:1"><i style="display:block;width:29px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">12</span></div><div class="srow on" data-v="16" style="height:35px"><span style="width:92px">spacing-16</span><span style="flex:1"><i style="display:block;width:38px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">16</span></div><div class="srow" data-v="20" style="height:35px"><span style="width:92px">spacing-20</span><span style="flex:1"><i style="display:block;width:48px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">20</span></div><div class="srow" data-v="24" style="height:35px"><span style="width:92px">spacing-24</span><span style="flex:1"><i style="display:block;width:58px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">24</span></div><div class="srow" data-v="32" style="height:35px"><span style="width:92px">spacing-32</span><span style="flex:1"><i style="display:block;width:77px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">32</span></div><div class="srow" data-v="40" style="height:35px"><span style="width:92px">spacing-40</span><span style="flex:1"><i style="display:block;width:96px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">40</span></div><div class="srow" data-v="48" style="height:35px"><span style="width:92px">spacing-48</span><span style="flex:1"><i style="display:block;width:115px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">48</span></div><div class="srow" data-v="56" style="height:35px"><span style="width:92px">spacing-56</span><span style="flex:1"><i style="display:block;width:134px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">56</span></div><div class="srow" data-v="64" style="height:35px"><span style="width:92px">spacing-64</span><span style="flex:1"><i style="display:block;width:154px;height:12px;border-radius:3px;background:#7167d9"></i></span><span class="mono">64</span></div></div>
+    <div class="panel card" style="padding:22px 24px"><div class="label" style="font-size:11px;margin-bottom:10px">Border widths</div><div style="padding:15px 0 13px;font-size:15px;display:flex;justify-content:space-between"><span>hairline</span><span class="mono" style="font-size:13px">1px</span></div><div style="height:22px;border-top:1px solid #0c0c0e"></div><div style="padding:15px 0 13px;font-size:15px;display:flex;justify-content:space-between"><span>thin</span><span class="mono" style="font-size:13px">1.5px</span></div><div style="height:22px;border-top:1.5px solid #0c0c0e"></div><div style="padding:15px 0 13px;font-size:15px;display:flex;justify-content:space-between"><span>thick</span><span class="mono" style="font-size:13px">2px</span></div><div style="height:22px;border-top:2px solid #0c0c0e"></div><div style="padding:15px 0 13px;font-size:15px;display:flex;justify-content:space-between"><span>heavy</span><span class="mono" style="font-size:13px">4px</span></div><div style="height:22px;border-top:4px solid #0c0c0e"></div></div>
+  </div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>10</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>One Button, Every State</h2><p>On the platform the button had several designs. In the app it has one anatomy: a raised 3D base that makes the main action feel tappable.</p><p>Nine types, each with text only, icon left or icon right, in five sizes and four states, and in both themes.</p></div>
+  <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px;height:510px"><div class="cell " data-demo="button" style="align-content:start;justify-items:stretch;padding:34px 36px;color:#0c0c0e"><div style="display:flex;justify-content:space-between;align-items:center;height:96px;width:100%"><span class="btn hero"  style="zoom:1.5">Get started</span><div><span class="stt on">Default</span><span class="stt">Hover</span><span class="stt">Pressed</span><span class="stt">Disabled</span></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:26px 14px;margin-top:52px"><span class="btn" style="--f:#006FFF;--b:#0055C5;--c:#fff;--s:transparent;border-radius:14px">Primary</span><span class="btn" style="--f:#fff;--b:#142838;--c:#006FFF;--s:#142838;border-radius:14px">Secondary</span><span class="btn" style="--f:#fff;--b:#0055C5;--c:#006FFF;--s:#006FFF;border-radius:14px">Outline</span><span class="btn" style="--f:#E5F0FF;--b:#B7D6FF;--c:#006FFF;--s:transparent;border-radius:14px">Ghost</span><span class="btn dash" style="--f:#fff;--b:#0055C5;--c:#0055C5;--s:#0055C5;border-radius:14px">Dashed</span><span class="btn" style="--f:#E5484D;--b:#B42318;--c:#fff;--s:transparent;border-radius:14px">Destructive</span><span class="btn" style="--f:#006FFF;--b:#0055C5;--c:#fff;--s:transparent;border-radius:99px">Round</span><span class="btn" style="--f:#fff;--b:#0055C5;--c:#006FFF;--s:#006FFF;border-radius:99px">Round outline</span><span class="btn" style="--f:transparent;--b:transparent;--c:#006FFF">Link</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-end;margin-top:62px"><span class="btn lg">Get started</span><span class="btn ">Get started</span><span class="btn sm">Get started</span><span class="btn xs">Get started</span><span class="btn xxs">Get started</span></div></div><div class="cell dark" data-demo="button" style="align-content:start;justify-items:stretch;padding:34px 36px;color:#fff"><div style="display:flex;justify-content:space-between;align-items:center;height:96px;width:100%"><span class="btn hero" data-dk style="zoom:1.5">Get started</span><div><span class="stt on">Default</span><span class="stt">Hover</span><span class="stt">Pressed</span><span class="stt">Disabled</span></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:26px 14px;margin-top:52px"><span class="btn" style="--f:#006FFF;--b:#0055C5;--c:#fff;--s:transparent;border-radius:14px">Primary</span><span class="btn" style="--f:#0B2439;--b:#435D80;--c:#fff;--s:#648ABE;border-radius:14px">Secondary</span><span class="btn" style="--f:#0B2439;--b:#0055C5;--c:#fff;--s:#006FFF;border-radius:14px">Outline</span><span class="btn" style="--f:#0B2439;--b:#10314F;--c:#8ABCFF;--s:transparent;border-radius:14px">Ghost</span><span class="btn dash" style="--f:#0B2439;--b:#0055C5;--c:#5CA2FF;--s:#0055C5;border-radius:14px">Dashed</span><span class="btn" style="--f:#C00000;--b:#650700;--c:#fff;--s:transparent;border-radius:14px">Destructive</span><span class="btn" style="--f:#006FFF;--b:#0055C5;--c:#fff;--s:transparent;border-radius:99px">Round</span><span class="btn" style="--f:#0B2439;--b:#0055C5;--c:#fff;--s:#006FFF;border-radius:99px">Round outline</span><span class="btn" style="--f:transparent;--b:transparent;--c:#5CA2FF">Link</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-end;margin-top:62px"><span class="btn lg">Get started</span><span class="btn ">Get started</span><span class="btn sm">Get started</span><span class="btn xs">Get started</span><span class="btn xxs">Get started</span></div></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>11</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>Components</h2><p>More than 50 components: inputs, selection controls, navigation, feedback and content, all built from the same tokens.</p><p>Each one is designed in every state it can be in, from empty and focused to filled, disabled and wrong.</p></div>
+<div class="bento" style="margin-top:30px;height:530px;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1fr;grid-template-areas:'a a a a a b b b b c c c' 'd d d d d b b b b e e e'"><div class="cell " data-demo="text" style="grid-area:a"><div class="t"><div class="fld good"><div class="l">Email</div><div class="b"><span class="v">ashwin@optima.com</span></div><div class="h">Looks good.</div></div></div><span class="n">Text field</span></div><div class="cell lav" data-demo="select" style="grid-area:b"><div class="t"><div style="position:relative;margin-top:-150px"><div class="fld on"><div class="l">Learning track</div><div class="b"><span class="v">Quant · Advanced</span><span style="width:18px;color:var(--chev);display:block"><svg data-ic="chev"></svg></span></div><div class="h">&nbsp;</div></div><div class="menu"><div>Quant · Basics</div><div class="on">Quant · Advanced</div><div>VARC · Reading</div></div></div></div><span class="n">Select</span></div><div class="cell " data-demo="check" style="grid-area:c"><div class="t"><div style="display:grid;gap:15px;font:400 14px/22px Poppins"><label style="display:flex;gap:12px"><span class="cb on"></span>Remember this device</label><label style="display:flex;gap:12px"><span class="cb"></span>Email me updates</label><label style="display:flex;gap:12px"><span class="rd on"></span>CAT 2026</label><label style="display:flex;gap:12px"><span class="rd"></span>CAT 2027</label></div></div><span class="n">Checkbox and radio</span></div><div class="cell dark" data-demo="otp" style="grid-area:d"><div class="t dark"><div class="ow good"><div class="otp"><b>4</b><b>9</b><b>2</b><b>7</b></div><div class="fld" style="width:auto"><div class="h oh" style="margin-top:14px;color:inherit">Code verified.</div></div></div></div><span class="n">OTP input</span></div><div class="cell " data-demo="sw" style="grid-area:e"><div class="t"><div style="display:grid;gap:22px;width:220px;font:400 14px Poppins"><label style="display:flex;justify-content:space-between;align-items:center">Daily reminders<span class="sw on"></span></label><label style="display:flex;justify-content:space-between;align-items:center">Weekly report<span class="sw"></span></label></div></div><span class="n">Switch</span></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>12</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="bento" style="height:778px;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(3,1fr);grid-template-areas:'a a a a b b b b b c c c' 'a a a a d d d d d e e e' 'f f f f f f g g g g g g'"><div class="cell dark" data-demo="toast" style="grid-area:a"><div class="t dark"><div style="display:grid;gap:14px"><div class="toast i"><svg data-ic="mail"></svg><b>Verify your email</b><span>We sent a link to ashwin@optima.com.</span></div><div class="toast o"><svg data-ic="ok"></svg><b>You’re all set</b><span>Your subscription is active.</span></div><div class="toast e"><svg data-ic="warn"></svg><b>Payment failed</b><span>Update your card to continue.</span></div></div></div><span class="n">Toast</span></div><div class="cell " data-demo="seg" style="grid-area:b"><div class="t"><div class="seg"><u></u><span class="on">Day</span><span>Week</span><span>Month</span></div></div><span class="n">Segmented control</span></div><div class="cell " data-demo="ring" style="grid-area:c"><div class="t"><svg width="112" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--border)" stroke-width="10"/><circle class="rg" cx="50" cy="50" r="40" fill="none" stroke="#0055C5" stroke-width="10" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="85" transform="rotate(-90 50 50)"/><text class="rt" x="50" y="56" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="18" fill="var(--text)">66%</text></svg></div><span class="n">Circular progress</span></div><div class="cell lav" data-demo="slider" style="grid-area:d"><div class="t"><div class="slw" style="width:380px;position:relative"><div style="display:flex;justify-content:space-between;font:500 14px Poppins;margin-bottom:18px"><span style="color:var(--text2)">Difficulty</span><span class="lv">Medium</span></div><div class="track" style="height:8px;border-radius:9px;background:var(--border);position:relative"><div class="fill" style="width:48%;height:100%;border-radius:9px;background:#006FFF;transition:width .65s cubic-bezier(.3,0,.1,1)"></div><div class="knob" style="position:absolute;left:48%;top:-9px;margin-left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:2.5px solid #006FFF;transition:left .65s cubic-bezier(.3,0,.1,1)"></div></div></div></div><span class="n">Slider</span></div><div class="cell " data-demo="chips" style="grid-area:e"><div class="t"><div style="display:flex;flex-wrap:wrap;gap:10px;width:220px;justify-content:center"><span class="chp on">Quant</span><span class="chp">VARC</span><span class="chp">DILR</span><span class="chp">Mocks</span></div></div><span class="n">Chips</span></div><div class="cell " data-demo="nav" style="grid-area:f"><div class="t"><div data-nav style="zoom:1.35;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,56,.10)"></div></div><span class="n">Bottom nav</span></div><div class="cell " data-demo="acc" style="grid-area:g"><div class="t"><div style="height:140px"><div class="acc on"><div class="q">What is the CAT exam pattern?<svg data-ic="chev"></svg></div><div class="a"><p>CAT has three sections, VARC, DILR and Quant, with a 40-minute time limit for each.</p></div></div></div></div><span class="n">Accordion</span></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>13</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="bento" style="height:778px;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1.2fr 1fr;grid-template-areas:'a a a a a a a b b b b b' 'a a a a a a a c c c c c' 'd d d d e e e e f f f f'"><div class="cell dark" data-demo="dialog" style="grid-area:a"><div class="t dark"><span class="btn opn" style="--f:#C00000;--b:#650700;position:absolute;left:50%;top:50%;margin:-22px 0 0 -66px;width:132px;opacity:0">Delete plan</span><div class="scr" style="position:absolute;inset:0;background:rgba(0,0,0,.35);transition:opacity .3s"></div><div class="dlg" style="position:relative;width:420px;border-radius:20px;background:var(--surface);border:1px solid var(--border);box-shadow:0 4px 0 var(--border);padding:30px;transition:opacity .28s, transform .35s cubic-bezier(.2,0,0,1)"><b style="font:600 19px/26px Poppins">Delete this plan?</b><div style="font:400 14.500px/23px Poppins;color:var(--text2);margin:8px 0 22px">This permanently removes your study plan and its progress. This can’t be undone.</div><div style="display:flex;gap:14px"><span class="btn cnl" style="--f:#0B2439;--c:#fff;--s:#648ABE;--b:#435D80;flex:1">Cancel</span><span class="btn" style="--f:#C00000;--b:#650700;flex:1">Delete</span></div></div></div><span class="n">Dialog</span></div><div class="cell " data-demo="date" style="grid-area:b"><div class="t"><div class="fld "><div class="l">Exam date</div><div class="b"><span class="v">24 / 11 / 2026</span><svg data-ic="cal"></svg></div><div class="h">&nbsp;</div></div></div><span class="n">Date picker</span></div><div class="cell lav" data-demo="combo" style="grid-area:c"><div class="t"><div style="position:relative;margin-top:-96px"><div class="fld on"><div class="l">Add a topic</div><div class="b"><span class="v">Time &amp; Work</span><svg data-ic="search"></svg></div><div class="h">&nbsp;</div></div><div class="menu"><div class="on">Time &amp; Work</div><div>Time, Speed &amp; Distance</div></div></div></div><span class="n">Combobox</span></div><div class="cell " data-demo="skel" style="grid-area:d"><div class="t"><div style="position:relative;width:290px;height:60px"><div class="sk" style="position:absolute;inset:0;display:flex;gap:14px;align-items:center;opacity:0;transition:opacity .4s"><i style="width:46px;height:46px;border-radius:50%;background:var(--border)"></i><span style="flex:1"><i style="display:block;height:12px;border-radius:4px;background:var(--border);width:90%"></i><i style="display:block;height:12px;border-radius:4px;background:var(--border);width:55%;margin-top:9px"></i></span></div><div class="rl" style="position:absolute;inset:0;display:flex;gap:14px;align-items:center;transition:opacity .4s"><i style="width:46px;height:46px;border-radius:50%;background:var(--blueBg);color:var(--blueT);font:600 15px/46px Poppins;text-align:center">AC</i><span style="flex:1"><b style="display:block;font:600 15px/22px Poppins">Ashwin Chauhan</b><span style="font:400 13px/20px Poppins;color:var(--text2)">Mentor · Quant</span></span><span style="font:400 13px Poppins;color:var(--text2)">2h</span></div></div></div><span class="n">Skeleton to list item</span></div><div class="cell " data-demo="none" style="grid-area:e"><div class="t"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:290px"><span class="tag" style="background:var(--subtle);color:var(--text2)">Draft</span><span class="tag" style="background:var(--okBg);color:var(--ok)">Completed</span><span class="tag" style="background:var(--warnBg);color:var(--warn)">Due soon</span><span class="tag" style="background:var(--errBg);color:var(--err)">Overdue</span><span class="tag" style="background:var(--blueBg);color:var(--blueT)">New</span></div></div><span class="n">Tags</span></div><div class="cell dark" data-demo="none" style="grid-area:f"><div class="t dark"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:290px"><span class="tag" style="background:var(--subtle);color:var(--text2)">Draft</span><span class="tag" style="background:var(--okBg);color:var(--ok)">Completed</span><span class="tag" style="background:var(--warnBg);color:var(--warn)">Due soon</span><span class="tag" style="background:var(--errBg);color:var(--err)">Overdue</span><span class="tag" style="background:var(--blueBg);color:var(--blueT)">New</span></div></div><span class="n">Tags, dark mode</span></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>14</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>The Full Set</h2><p>One library holds every part the app is made of, grouped by what it does, so a designer or a developer can find it by name.</p><p>If a screen needs something new, it joins the library first and the screen second.</p></div>
+  <div class="set" style="margin-top:56px;display:grid;grid-template-columns:repeat(6,1fr);gap:28px"><div><h3>Inputs</h3><span>Text field</span><span>Text area</span><span>Search bar</span><span>Select</span><span>OTP input</span><span>Combobox</span><span>Date picker</span><span>Time picker</span><span>Menu item</span><span>Dropdown menu</span></div><div><h3>Selection</h3><span>Checkbox</span><span>Radio button</span><span>Switch</span><span>Slider</span><span>Segmented control</span><span>Segment toggle</span></div><div><h3>Navigation</h3><span>Bottom nav bar</span><span>Nav item</span><span>Top app bar</span><span>Mobile header</span><span>Category tab bar</span><span>Category tab</span><span>Bottom sheet</span><span>Drawer</span><span>Breadcrumb</span><span>Pagination</span></div><div><h3>Feedback</h3><span>Toast</span><span>Snackbar</span><span>Dialog</span><span>Progress indicator</span><span>Circular progress</span><span>Skeleton loader</span><span>Success tick</span></div><div><h3>Content</h3><span>List item</span><span>Card</span><span>Avatar</span><span>Avatar group</span><span>Badge</span><span>Tag</span><span>Chip with icon</span><span>Chip without icon</span><span>Small chip</span><span>Accordion</span><span>Tooltip</span><span>Empty state</span><span>Error state</span><span>Loading state</span></div><div><h3>Buttons</h3><span>Primary</span><span>Secondary</span><span>Outline</span><span>Ghost</span><span>Dashed</span><span>Destructive</span><span>Round</span><span>Round outline</span><span>Link</span></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>15</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head"><h2>From System to Screens</h2><p>With foundations and components in place, the app screens (home, daily tasks, Opto chat, progress and mentors) were put together from the same parts.</p><p>The same system carried through to the store previews for iPhone, Android and iPad.</p></div>
+  <div style="margin-top:26px;display:flex;justify-content:space-between"><div data-speed="30" style="margin-top:0px"><div data-phone="home"  style="zoom:.635"></div></div><div data-speed="70" style="margin-top:26px"><div data-phone="tasks" data-dark style="zoom:.635"></div></div><div data-speed="45" style="margin-top:0px"><div data-phone="opto"  style="zoom:.635"></div></div><div data-speed="80" style="margin-top:26px"><div data-phone="progress" data-dark style="zoom:.635"></div></div><div data-speed="35" style="margin-top:0px"><div data-phone="mentors"  style="zoom:.635"></div></div></div>
+  <div class="foot"><span>Optima Learn app · design system</span><span>16</span></div>
+</section>
+
+<section class="page ">
+  <div class="bg-holder"></div>
+  <div class="head">
+    <h2>Impact</h2>
+    <p>The app didn't start where the platform had ended up, with drifting colours and many versions of one button. It started from one shared set of rules.</p>
+    <p>New app screens start from existing parts instead of being drawn from scratch, and both themes come for free with every component.</p>
+  </div>
+  <style>
+    .imp { background:#171b2e; color:#fff; border-radius:20px; padding:28px; height:340px; display:flex; flex-direction:column; justify-content:space-between; }
+    .imp .k { font-size:15px; opacity:.85; }
+    .imp .v { font-size:80px; letter-spacing:-.02em; line-height:1; }
+  </style>
+  <div style="margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="imp" style="background:#5d54b8"><span class="k">Days to make the app</span><span class="v" data-count="21">21</span></div>
+    <div class="imp"><span class="k">Components, every state designed</span><span class="v" data-count="50" data-suf="+">50+</span></div>
+    <div class="imp"><span class="k">Colour roles, each with a light and a dark value</span><span class="v" data-count="77">77</span></div>
+    <div class="imp"><span class="k">Spacing and radius tokens, 13 and 7</span><span class="v" data-count="20">20</span></div>
+  </div>
+
+  <div class="foot"><span>Optima Learn app · design system</span><span>17</span></div>
+</section>
+
+<script>
+// show only the visual of slide ?s=N, scaled to the frame it sits in
+(() => {
+  const n = +new URLSearchParams(location.search).get('s') || 1;
+  const slide = document.querySelectorAll('section.page')[n - 1];
+  const parts = n === 1 ? [slide.querySelector('.cov')]
+    : [...slide.children].filter((e) => !e.matches('.bg-holder, .head, .foot, style') && e.children.length);
+  const v = document.createElement('div');
+  v.id = 'v';
+  v.style.width = '1296px';
+  v.append(...slide.querySelectorAll(':scope > style'), ...parts);
+  if (parts[0]) parts[0].style.marginTop = '0';
+  document.body.replaceChildren(v);
+  const fit = () => {
+    const k = innerWidth / (v.offsetWidth + 24);
+    v.style.transform = `translate(${12 * k}px, ${12 * k}px) scale(${k})`;
+    parent.postMessage({ visualHeight: Math.ceil((v.offsetHeight + 24) * k) }, '*');
+  };
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  new ResizeObserver(fit).observe(v);
+})();
+</script>
+<style>html, body { background: transparent !important; overflow: hidden; } #v { position: relative; transform-origin: 0 0; } #v > .cov { position: relative; left: 0; right: 0; bottom: auto; border-radius: 24px; }</style>
+<script src="app-ds.js"></script>
+</body>
+</html>

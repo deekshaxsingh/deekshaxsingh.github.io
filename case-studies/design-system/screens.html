@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Optima Learn app screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app-ds.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  .bez { box-shadow: 0 10px 22px rgba(23, 27, 46, .16); }
+  #rail { display: flex; gap: 28px; overflow-x: auto; overflow-y: hidden; padding: 16px 0 36px; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
+  #rail::-webkit-scrollbar { display: none; }
+  #rail.drag { cursor: grabbing; }
+  .shot { flex: none; zoom: .72; user-select: none; }
+  .shot img.full { display: block; width: 360px; height: 777px; object-fit: cover; object-position: top; border-radius: 38px; pointer-events: none; }
+  @media (max-width: 640px) { #rail { gap: 16px; } .shot { zoom: .58; } }
+</style>
+</head>
+<body>
+<div id="rail"></div>
+<script src="app-ds.js"></script>
+<script>
+(() => {
+  const rail = document.getElementById('rail');
+  const png = n => `<div class="bez"><img class="full" src="app/${n}.png" alt="" draggable="false"></div>`;
+  const list = [
+    phone('home'), phone('tasks', true), phone('opto'), phone('progress', true), phone('mentors'),
+    png('home-returning'), phone('tasks'), phone('opto', true), phone('progress'), phone('mentors', true),
+    png('home-upcoming'), phone('home', true), png('home-notask')
+  ].map(s => `<div class="shot">${s}</div>`).join('');
+  rail.innerHTML = list + list;   // two copies, so the loop has no end
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = 0, last = 0, hold = false, visible = true, idle = 0;
+  const half = () => rail.children[rail.children.length / 2].offsetLeft - rail.children[0].offsetLeft;
+  const wrap = x => { const h = half(); return h ? ((x % h) + h) % h : x; };
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(rail);
+
+  /* drag with a mouse; touch and trackpads scroll it natively */
+  let from = null;
+  rail.addEventListener('pointerdown', e => { hold = true; if (e.pointerType === 'mouse') { from = { x: e.clientX, s: rail.scrollLeft }; rail.classList.add('drag'); rail.setPointerCapture(e.pointerId); } });
+  rail.addEventListener('pointermove', e => { if (from) rail.scrollLeft = wrap(from.s - (e.clientX - from.x)); });
+  const release = () => { from = null; hold = false; rail.classList.remove('drag'); pos = rail.scrollLeft; };
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+  rail.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) idle = performance.now() + 1200; }, { passive: true });
+
+  function tick(now) {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (visible && !hold && !still) {
+      if (now < idle) pos = rail.scrollLeft;
+      else { pos = wrap(pos + dt * .045); rail.scrollLeft = pos; }   // about 45px a second
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* tell the case study how tall to make the frame */
+  const tell = () => parent.postMessage({ railHeight: Math.ceil(rail.offsetHeight) }, '*');
+  new ResizeObserver(tell).observe(rail); addEventListener('load', tell);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Optima Learn app components</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app-ds.css">
+<style>
+  html, body { margin: 0; overflow: hidden; background: #e4e0fa; }
+  * { box-sizing: border-box; }
+  #stage { position: relative; width: 1272px; height: 800px; transform-origin: 0 0; }
+  .c { position: absolute; width: 368px; background: #fff; border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; box-shadow: 0 14px 34px rgba(60, 50, 140, .10); }
+  .z { zoom: 1.2; }
+  .row { display: flex; align-items: center; gap: 14px; width: 210px; font: 500 15px 'Poppins'; }
+  .dd { position: relative; width: 270px; height: 250px; } .dd .fld { width: 270px; }
+  .toast { width: 270px; transition: opacity .3s, transform .3s; }
+  .fld { width: 270px; }
+  #sel { position: absolute; left: 0; top: 0; border: 2px solid #7167d9; opacity: 0; transition: all .65s cubic-bezier(.3, 0, .1, 1); pointer-events: none; z-index: 10; }
+  #sel i { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid #7167d9; }
+  #sel i:nth-of-type(1) { left: -6px; top: -6px; } #sel i:nth-of-type(2) { right: -6px; top: -6px; }
+  #sel i:nth-of-type(3) { left: -6px; bottom: -6px; } #sel i:nth-of-type(4) { right: -6px; bottom: -6px; }
+  #sel b { position: absolute; left: -2px; bottom: 100%; margin-bottom: 8px; background: #7167d9; color: #fff; border-radius: 5px; padding: 5px 10px; font: 500 16px/20px 'Geist Mono', monospace; white-space: nowrap; }
+  .cur { width: 40px; }
+</style>
+</head>
+<body>
+<div id="stage" class="t">
+  <div class="c" style="left:54px;top:54px;height:292px">
+    <div class="z" id="btn"><span class="btn lg">Start practice</span></div>
+  </div>
+  <div class="c" style="left:54px;top:370px;height:376px">
+    <div class="z" id="toast"><div class="toast i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.4 2.4 4.6-4.8"/></svg><b>Finish setting up</b><span>Choose your track.</span></div></div>
+  </div>
+  <div class="c" style="left:452px;top:54px;height:202px">
+    <div id="seg" class="seg"><u></u><span class="on">Day</span><span>Week</span><span>Month</span></div>
+  </div>
+  <div class="c" style="left:452px;top:280px;height:466px">
+    <div class="z" id="sw"><span class="sw"></span></div>
+    <div class="z row" id="cb"><span class="cb"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 6.3 5 8.8l4.7-5.4"/></svg></span>Daily reminder</div>
+    <div class="z row" id="rd"><span class="rd"></span>CAT 2027</div>
+  </div>
+  <div class="c" style="left:850px;top:54px;height:238px">
+    <div class="z" id="fld"><div class="fld"><div class="l">Email</div><div class="b"><i>you@example.com</i></div></div></div>
+  </div>
+  <div class="c" style="left:850px;top:316px;height:430px">
+    <div class="z"><div class="dd">
+      <div class="fld" id="dd"><div class="l">Learning track</div><div class="b"><span id="ddv">Choose a track</span><span>▾</span></div></div>
+      <div class="menu hide" id="menu"><div>Quant · Basics</div><div id="opt">Quant · Advanced</div><div>VARC · Reading</div></div>
+    </div></div>
+  </div>
+  <div id="sel"><i></i><i></i><i></i><i></i><b></b></div>
+  <svg class="cur" id="cur" viewBox="0 0 22 24"><path d="M4 3l14 9-6.5 1.2L8 19z" fill="#16161a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), cur = $('#cur'), sel = $('#sel');
+let k = 1, visible = true;
+const fit = () => { k = innerWidth / 1272; stage.style.transform = `scale(${k})`; };
+addEventListener('resize', fit); fit();
+new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(stage);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const box = el => { const a = el.getBoundingClientRect(), o = stage.getBoundingClientRect(); return { x: (a.left - o.left) / k, y: (a.top - o.top) / k, w: a.width / k, h: a.height / k }; };
+async function go(el, name, frame = el) {
+  const t = box(el), f = box(frame), p = 14;
+  cur.style.opacity = 1;
+  cur.style.transform = `translate(${t.x + t.w * .62}px, ${t.y + t.h * .6}px)`;
+  Object.assign(sel.style, { opacity: 1, left: `${f.x - p}px`, top: `${f.y - p}px`, width: `${f.w + p * 2}px`, height: `${f.h + p * 2}px` });
+  sel.querySelector('b').textContent = name;
+  await wait(800);
+}
+async function click() { cur.classList.add('dn'); await wait(140); cur.classList.remove('dn'); }
+const seg = i => { $('#seg u').style.transform = `translateX(${i * 110}px)`; document.querySelectorAll('#seg span').forEach((s, n) => s.classList.toggle('on', n === i)); };
+const value = $('#fld .b'), toast = $('.toast');
+function say(done) {
+  toast.classList.toggle('o', done); toast.classList.toggle('i', !done);
+  toast.querySelector('b').textContent = done ? 'You’re all set' : 'Finish setting up';
+  toast.querySelector('span').textContent = done ? 'Your plan is ready.' : 'Choose your track.';
+}
+function reset() {
+  seg(0); document.querySelectorAll('.sw, .cb, .rd').forEach(e => e.classList.remove('on'));
+  $('#fld .fld').classList.remove('on'); value.innerHTML = '<i>you@example.com</i>';
+  $('#dd').classList.remove('on'); $('#ddv').textContent = 'Choose a track'; $('#menu').classList.add('hide'); $('#opt').classList.remove('on');
+  say(false);
+}
+async function loop() {
+  for (;;) {
+    while (!visible) await wait(400);
+    reset(); await wait(300);
+    const b = $('#btn .btn');
+    await go(b, 'Button'); b.classList.add('down'); await click(); await wait(160); b.classList.remove('down'); await wait(400);
+    await go(document.querySelectorAll('#seg span')[1], 'Segmented control', $('#seg')); await click(); seg(1); await wait(600);
+    await go($('#sw .sw'), 'Toggle'); await click(); $('.sw').classList.add('on'); await wait(500);
+    await go($('#cb .cb'), 'Checkbox', $('#cb')); await click(); $('.cb').classList.add('on'); await wait(400);
+    await go($('#rd .rd'), 'Radio', $('#rd')); await click(); $('.rd').classList.add('on'); await wait(400);
+    await go(value, 'Text field', $('#fld .fld')); await click(); $('#fld .fld').classList.add('on');
+    let s = ''; for (const ch of 'ashwin@optima.com') { s += ch; value.innerHTML = `<span class="caret">${s}</span>`; await wait(55); }
+    await wait(300); value.textContent = s; $('#fld .fld').classList.remove('on');
+    await go($('#dd .b'), 'Dropdown', $('#dd')); await click(); $('#dd').classList.add('on'); $('#menu').classList.remove('hide'); await wait(450);
+    await go($('#opt'), 'Menu item'); $('#opt').classList.add('on'); await click(); await wait(200); $('#ddv').textContent = 'Quant · Advanced'; $('#menu').classList.add('hide'); $('#dd').classList.remove('on'); await wait(300);
+    say(true); await wait(320);
+    await go(toast, 'Toast'); await wait(1300);
+  }
+}
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { say(true); $('.sw').classList.add('on'); $('.cb').classList.add('on'); }
+else document.fonts.ready.then(loop);
+</script>
+</body>
+</html>

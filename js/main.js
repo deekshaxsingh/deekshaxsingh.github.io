@@ -4,7 +4,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // --- Every visitor gets a custom "You" cursor (mouse users only) ----------
+  // --- Every visitor gets a pixel mouse cursor (mouse users only) ----------
   const you = document.querySelector('.you-cursor');
   if (you && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.documentElement.classList.add('has-custom-cursor');
@@ -22,7 +22,9 @@
     const youTag = you.querySelector('.cursor__tag');
     document.addEventListener('pointerover', (e) => {
       const hint = e.target.closest && e.target.closest('[data-cursor]');
-      youTag.textContent = hint ? hint.dataset.cursor : 'You';
+      if (hint) youTag.textContent = hint.dataset.cursor;
+      you.classList.toggle('has-hint', !!hint);
+      you.classList.toggle('is-link', !!(e.target.closest && e.target.closest('a, button, summary, label, [role="button"]')));
       you.classList.toggle('is-muted', !!hint && hint.dataset.cursorTone === 'muted');   // grey for "coming soon"
     });
     window.addEventListener('pointerdown', () => you.classList.add('is-pressing'));
@@ -775,7 +777,7 @@
     wanderers.push(w);
     return w;
   }
-  const penWander = wander(penCursor, [[0.8, 0.66], [0.76, 0.74], [0.83, 0.7], [0.78, 0.8]]);   // the empty space lower right
+  const penWander = wander(penCursor, [[0.82, 0.3], [0.85, 0.4], [0.81, 0.46], [0.86, 0.34]]);   // the empty space lower right
 
   // ==========================================================================
   // Intro: pen draws the name → it fills → the file opens → a comment types itself
@@ -978,4 +980,26 @@
   if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, sleep(1500)]).then(start);
   else start();
   window.addEventListener('load', layout);
+})();
+
+/* numbers marked data-count climb from 0 the first time they are seen */
+(() => {
+  const els = document.querySelectorAll('[data-count]');
+  if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // the final number is already on the page
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, suf = el.dataset.suf || '', t0 = performance.now();
+    io.unobserve(el);
+    Object.assign(el.style, { display: 'inline-block', minWidth: el.getBoundingClientRect().width + 'px', fontVariantNumeric: 'tabular-nums' });   // hold the width so nothing shifts while counting
+    (function f(t) { const p = Math.min(1, Math.max(0, (t - t0) / 1600)); el.textContent = Math.round(end * (1 - (1 - p) ** 3)) + suf; if (p < 1) requestAnimationFrame(f); })(t0);
+  }), { threshold: .4 });
+  els.forEach(e => io.observe(e));
+})();
+
+/* comparison bars grow the first time they are seen */
+(() => {
+  const els = document.querySelectorAll('.lx-cmp');
+  if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.remove('lx-wait'); } }), { threshold: .4 });
+  els.forEach(e => { e.classList.add('lx-wait'); io.observe(e); });
 })();
